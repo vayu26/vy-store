@@ -1120,11 +1120,18 @@ function onUpgrade(req, sock, head) {
       req.headers['sec-websocket-version'] !== '13') return reject(400, 'Bad Request');
   const ip = clientIp(req);
   if (!originOk(req)) { log(`refused ${ip}: the page's origin ${req.headers.origin || '(none)'} is not allowed (--origin)`); return reject(403, 'Forbidden'); }
-  if (overQuota(ip)) return reject(429, 'Too Many Requests');
-  if ((PER_IP.get(ip) || 0) >= o.perIp) { log(`refused ${ip}: ${o.perIp} pages open (--per-ip)`); return reject(429, 'Too Many Requests'); }
-  if (SESSIONS.size >= o.maxSessions) { log(`refused ${ip}: ${o.maxSessions} pages open (--max-sessions)`); return reject(503, 'Service Unavailable'); }
   const accept = crypto.createHash('sha1').update(key + WS_GUID).digest('base64');
-  sock.write(`HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: ${accept}\r\n\r\n`);
+  const HELLO = `HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: ${accept}\r\n\r\n`;
+  /* A page is not told the status of a WebSocket refused, only that there is none: it is let in, told why, and closed. */
+  const turnAway = (code, why) => {
+    const r = Buffer.from(why, 'utf8'), p = Buffer.from([0x88, 2 + r.length, code >> 8, code & 255]);
+    sock.end(Buffer.concat([Buffer.from(HELLO), p, r]));
+    setTimeout(() => sock.destroy(), 1000).unref();
+  };
+  if (overQuota(ip)) return turnAway(4002, `the daily quota (${o.quotaMb} MB) is used up`);
+  if ((PER_IP.get(ip) || 0) >= o.perIp) { log(`refused ${ip}: ${o.perIp} pages open (--per-ip)`); return turnAway(4003, `${o.perIp} pages of this address are open`); }
+  if (SESSIONS.size >= o.maxSessions) { log(`refused ${ip}: ${o.maxSessions} pages open (--max-sessions)`); return turnAway(4003, `${o.maxSessions} pages are open`); }
+  sock.write(HELLO);
   new Session(sock, head, ip);   // eslint-disable-line no-new
 }
 

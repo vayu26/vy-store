@@ -5,6 +5,6 @@ A web page cannot open network connections of its own. When its internet is swit
 carries them on.
 
 - It reaches only the names in `domains.txt`, on ports 80 and 443, and never a private address.
-- Each visitor has 50 MB a day and three pages at once.
+- Each visitor has 50 MB a day and eight pages at once.
 - HTTPS stays closed: the program passes it on and cannot read it.
 - Node only, nothing to install: `npm start`.

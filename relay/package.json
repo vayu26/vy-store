@@ -4,6 +4,6 @@
   "description": "The network of the VayuOS simulator",
   "engines": { "node": "24.x" },
   "scripts": {
-    "start": "node browser_relay.js --no-static --host 0.0.0.0 --port ${PORT:-10000} --ip-header cf-connecting-ip --origin https://vayu26.github.io --allow-domains @domains.txt --allow-ports 80,443 --max-sessions 40 --per-ip 3 --quota-mb 50"
+    "start": "node browser_relay.js --no-static --host 0.0.0.0 --port ${PORT:-10000} --ip-header cf-connecting-ip --origin https://vayu26.github.io --allow-domains @domains.txt --allow-ports 80,443 --max-sessions 40 --per-ip 8 --quota-mb 50"
   }
 }
