@@ -12,9 +12,9 @@
   <header>
     <h1>VayuOS <span>simulator</span></h1>
     <div id="view">
-    <button id="side" type="button" aria-controls="apps" aria-expanded="true">Hide apps</button>
-    <label class="field">Display
-      <select id="display">
+    <button id="side" type="button" aria-controls="panel" aria-expanded="true">Hide panel</button>
+    <label class="field"><span>Display</span>
+      <select id="display" aria-label="Display">
         <option value="">Handheld, 320 × 480</option>
         <option value="p240x320">Small, 240 × 320</option>
         <option value="p480x800">Tall, 480 × 800</option>
@@ -41,13 +41,22 @@
         <input id="file" type="file" accept=".wasm,.gba,.gen,.md,.smd,.bin" multiple hidden>
       </div>
     </section>
-    <section id="apps" aria-label="Apps">
-      <div id="find">
-        <input id="search" type="search" placeholder="Search apps" autocomplete="off" aria-label="Search apps">
-        <select id="kind" aria-label="Category"><option value="">All</option></select>
+    <section id="panel" aria-label="Apps, console and log">
+      <div id="tabs" role="tablist" aria-label="Beside the device">
+        <button type="button" role="tab" id="tab-apps" aria-controls="apps">Apps</button>
+        <button type="button" role="tab" id="tab-console" aria-controls="console" title="Hold to clear">Console</button>
+        <button type="button" role="tab" id="tab-syslog" aria-controls="syslog" title="Hold to clear">Log</button>
       </div>
-      <p id="note" role="status">Loading the store…</p>
-      <ul id="list"></ul>
+      <div id="apps" role="tabpanel" aria-labelledby="tab-apps">
+        <div id="find">
+          <input id="search" type="search" placeholder="Search apps" autocomplete="off" aria-label="Search apps">
+          <select id="kind" aria-label="Category"><option value="">All</option></select>
+        </div>
+        <p id="note" role="status">Loading the store…</p>
+        <ul id="list"></ul>
+      </div>
+      <div id="console" class="text" role="tabpanel" aria-labelledby="tab-console" data-keys hidden></div>
+      <div id="syslog" class="text" role="tabpanel" aria-labelledby="tab-syslog" hidden></div>
     </section>
   </main>
   <footer>
@@ -55,6 +64,6 @@
       Apps here can read only web pages that allow it, and there is no Bluetooth, microphone or memory card.</p>
     <p><a href="https://github.com/vayu26/vy-sdk">Make an app</a> · <a href="https://github.com/vayu26/vy-apps">The store's apps</a></p>
   </footer>
-  <script src="app.js?9696d7ab"></script>
+  <script src="app.js?a52c08eb"></script>
 </body>
 </html>
