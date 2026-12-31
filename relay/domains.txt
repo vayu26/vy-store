@@ -1,0 +1,59 @@
+# The names the simulator may reach through the relay; each allows its subdomains too.
+# The Speed Test is left out: it would use up the traffic of a free host.
+
+# Sky Window, Maps, Vector Maps: where the network places us; the weather
+ip-api.com
+open-meteo.com
+
+# Radio
+radioparadise.com
+somafm.com
+radiofrance.fr
+fluxfm.de
+
+# RSS: the default subscriptions and the suggested feeds
+bbci.co.uk
+bbc.co.uk
+ycombinator.com
+npr.org
+theverge.com
+arstechnica.com
+nytimes.com
+slashdot.org
+techcrunch.com
+lwn.net
+phys.org
+aljazeera.com
+engadget.com
+nasa.gov
+sciencedaily.com
+theguardian.com
+thehindu.com
+wired.com
+xkcd.com
+rust-lang.org
+
+# Wiki
+wikipedia.org
+wikimedia.org
+
+# Books: Project Gutenberg's catalogue and the mirrors its text comes from; the Internet Archive (scans, and the
+# sound of LibriVox's audiobooks); Wikisource; LibriVox's catalogue
+gutenberg.org
+pglaf.org
+cs.odu.edu
+archive.org
+wikisource.org
+librivox.org
+
+# Maps, Vector Maps: tiles and live layers
+openstreetmap.org
+openstreetmap.fr
+opentopomap.org
+arcgisonline.com
+memomaps.de
+versatiles.org
+shortbread-tiles.org
+rainviewer.com
+usgs.gov
+opensky-network.org
