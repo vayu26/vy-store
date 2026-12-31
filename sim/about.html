@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>About VayuOS</title>
+  <meta name="description" content="VayuOS is an operating system for small boards with a display: what it does, and the chips and boards it runs on.">
+  <meta property="og:title" content="VayuOS">
+  <meta property="og:description" content="An operating system for small boards with a display. Try it in your browser.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%233b82f6'/%3E%3Cpath d='M3 6h7a2 2 0 1 0-2-2M3 9h9a2 2 0 1 1-2 2' fill='none' stroke='%23fff' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="sim.css">
+  <style>
+    main { display: block; max-width: 860px; padding-bottom: 28px; }
+    main p, main li, main dd { max-width: 70ch; }
+    .lead { font-size: 18px; margin: 6px 0 18px; }
+    .go { display: inline-block; padding: 9px 16px; border-radius: 8px; background: var(--act); color: var(--on); text-decoration: none; font-weight: 600; }
+    h2 { margin: 36px 0 10px; font-size: 18px; font-weight: 650; }
+    dl { margin: 0; display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 12px 20px; }
+    dt { font-weight: 600; } dd { margin: 0; }
+    .wide { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; vertical-align: top; padding: 8px 14px 8px 0; border-bottom: 1px solid var(--line); }
+    thead th { color: var(--soft); font-weight: 400; } tbody th { font-weight: 600; white-space: nowrap; }
+    td.no { color: var(--soft); }
+    .soft { color: var(--soft); }
+    ul { margin: 0; padding-left: 1.2em; } li { margin: 6px 0; }
+    @media (max-width: 560px) {
+      dl { grid-template-columns: minmax(0, 1fr); gap: 2px; } dd { margin-bottom: 12px; }
+      table { font-size: 13px; } th, td { padding-right: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>VayuOS <span>about</span></h1>
+    <a href="./">Open the simulator</a>
+  </header>
+  <main>
+    <p class="lead">VayuOS is an operating system for small boards with a display. It turns a microcontroller into something you use like a phone
+      or a watch: a home screen, settings, Wi-Fi, a store, and apps that run on every board.</p>
+    <p><a class="go" href="./">Try it in this browser</a></p>
+
+    <h2>What it does</h2>
+    <dl>
+      <dt>Display and touch</dt>
+      <dd>One system for every shape: narrow bars, watches, round glass, up to 800 × 480. Light and dark, two fingers, an on-screen keyboard,
+        quick settings, a watch face. Up to 60 pictures a second.</dd>
+      <dt>Apps</dt>
+      <dd>An app is one WebAssembly file, and the same file runs on every chip here. Each runs shut off from the system and from other apps, and reaches the
+        network, the microphone or the card only when you allow it. Several run at once, also in the background.</dd>
+      <dt>Store</dt>
+      <dd>About 30 free apps and games: maps, music and radio, books, Wikipedia, weather, notes, a calendar and more. No account. Every app is signed,
+        and a board gets it as machine code for its own chip where there is one.</dd>
+      <dt>Network</dt>
+      <dd>Wi-Fi with WPA2, and with WPA3 on the ESP32-S3, ESP32-S31 and BL618. IPv4 and IPv6, TLS 1.3, and the sign-in pages of hotel networks.</dd>
+      <dt>Bluetooth</dt>
+      <dd>Keyboards and mice for the board, or the board as a remote control, keyboard or game pad for something else. On the ESP32-S31, BL618
+        and BK7258 also music in both directions: to headphones, and from a phone to the board, over Classic and LE Audio.</dd>
+      <dt>Sound</dt>
+      <dd>Music from the memory card, internet radio, the sound of games, and voice memos on boards with a microphone.</dd>
+      <dt>Sensors</dt>
+      <dd>Motion, compass, temperature, humidity, air pressure, light: drivers for 15 sensor chips.</dd>
+      <dt>Power</dt>
+      <dd>Battery level, a display that sleeps, and an alarm that still rings. The ESP32-S3 and BK7258 also sleep between the Wi-Fi's signals and
+        can switch themselves off.</dd>
+      <dt>Your own games</dt>
+      <dd>It plays Game Boy Advance game files on every chip but the BL618, and Genesis files on the ESP32-S3, BK7258 and RP2350. You bring the files; none are included.</dd>
+      <dt>For developers</dt>
+      <dd>A text shell over the cable, with pipes and scripts, and the system's log. Both are beside the display in the simulator. The
+        <a href="https://github.com/vayu26/vy-sdk">SDK</a> builds an app in C with one command.</dd>
+    </dl>
+
+    <h2>Chips</h2>
+    <div class="wide" tabindex="0" role="region" aria-label="What works on which chip">
+      <table>
+        <thead><tr><th scope="col">Chip</th><th scope="col">Wi-Fi</th><th scope="col">Bluetooth</th><th scope="col">Sound</th><th scope="col">Memory card</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">ESP32-S3</th><td>Yes</td><td>LE</td><td>Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">ESP32-S31</th><td>Yes</td><td>Classic, LE</td><td>Yes</td><td>Read only</td></tr>
+          <tr><th scope="row">ESP32-P4</th><td class="no">–</td><td class="no">–</td><td>Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">ESP32-C5</th><td class="no">Not yet</td><td class="no">Not yet</td><td>Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">BL618</th><td>Yes</td><td>Classic, LE</td><td>Yes</td><td class="no">Not yet</td></tr>
+          <tr><th scope="row">BK7258</th><td>Yes</td><td>Classic, LE</td><td>Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">RTL8735B</th><td>Yes</td><td>LE</td><td class="no">Not yet</td><td>Yes</td></tr>
+          <tr><th scope="row">RP2350</th><td class="no">–</td><td class="no">–</td><td>Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">K210</th><td class="no">–</td><td class="no">–</td><td class="no">Not yet</td><td>Read only</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="soft">“–”: the chip has no radio. “Not yet”: VayuOS has no driver for it so far. The processors are Xtensa (ESP32-S3), RISC-V (the other
+      ESP32s, BL618, K210) and Arm (BK7258, RTL8735B, RP2350).</p>
+
+    <h2>Boards it has run on</h2>
+    <dl>
+      <dt>ESP32-S3</dt>
+      <dd>Waveshare Touch-LCD 2.8, 3.49, 3.5, 3.5B and 4.3C, Touch-AMOLED 2.06 and 2.16; LCDWIKI ES3C28P and ES3C35P; LILYGO T-HMI; Elecrow ESP Terminal 3.5; ESP32-Grail</dd>
+      <dt>ESP32-S31</dt><dd>Espressif Korvo-1 and ESP-Mosaico; VIEWE 4.3</dd>
+      <dt>ESP32-P4</dt><dd>Waveshare P4-WIFI6-Touch-LCD-3.5</dd>
+      <dt>ESP32-C5</dt><dd>Waveshare Touch-LCD 2.8 and 3.5</dd>
+      <dt>BL618</dt><dd>AiPi-Eyes-S1</dd>
+      <dt>BK7258</dt><dd>Waveshare T5-E1-Touch-AMOLED-1.75; NiceMCU-T5-2.8IPS</dd>
+      <dt>RTL8735B</dt><dd>AMB82-MINI with a Waveshare 2 or 2.8 touch display; AmebaPro2 board, which has no display and sends its picture to a browser</dd>
+      <dt>RP2350</dt><dd>Waveshare Touch-LCD-2.8 with 8 MB of memory added</dd>
+      <dt>K210</dt><dd>Sipeed Maix Dock</dd>
+    </dl>
+
+    <h2>The simulator</h2>
+    <p>It is the system itself built for the browser, less than 1 MB to load. It has no Bluetooth, microphone or memory card, and its sensors are simulated.
+      With the internet switched on, apps reach the sites on a list by way of a small server: 50 MB a day for each internet connection, so an office shares them.</p>
+
+    <h2>On a real board</h2>
+    <p>The firmware is not public yet. If you want VayuOS on a board, or have a question, write to <a href="mailto:vayuos26@gmail.com">vayuos26@gmail.com</a>.</p>
+  </main>
+  <footer>
+    <p><a href="./">Simulator</a> · <a href="https://github.com/vayu26/vy-sdk">Make an app</a> · <a href="https://github.com/vayu26/vy-apps">The store's apps</a></p>
+  </footer>
+</body>
+</html>

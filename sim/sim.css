@@ -13,6 +13,7 @@ body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; back
 header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 14px 20px; }
 h1 { margin: 0; font-size: 19px; font-weight: 650; }
 h1 span { font-weight: 400; color: var(--soft); }
+#name { display: flex; align-items: baseline; gap: 14px; }
 #view { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 .field { display: flex; align-items: center; gap: 8px; color: var(--soft); }
 select, input[type=search], button {
@@ -88,4 +89,4 @@ a { color: var(--act); }
   #panel { flex: 1; min-height: 0; } #apps, .text { flex: 1; min-height: 0; height: auto; }
   footer { padding: 0 12px 14px; }
 }
-@media (max-width: 480px) { header { flex-wrap: nowrap; } h1 span, .field span { display: none; } #view, .field select { min-width: 0; } #view { flex-wrap: nowrap; gap: 8px; } .field select { width: 100%; } }
+@media (max-width: 480px) { header { flex-wrap: nowrap; } h1 span, #name a, .field span { display: none; } #view, .field select { min-width: 0; } #view { flex-wrap: nowrap; gap: 8px; } .field select { width: 100%; } }
