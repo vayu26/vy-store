@@ -654,7 +654,7 @@ class Flow {
 /*===========================================================================*/
 
 const WS_GUID = '258EAFA5-E914-47DA-95CA-C5AB0DC85B11';
-const WS_MSG_MAX = 65536;
+const WS_MSG_MAX = 65536, TOLD_MS = 4000;
 const WS_BACKLOG = 1 << 20;            // queued to the page: stop sending new data above
 const WS_DROP = 8 << 20;               // queued to the page: drop datagrams above (TCP resends)
 const DNS_INFLIGHT_MAX = 16;
@@ -988,16 +988,21 @@ class Session {
     for (const f of this.flows.values()) if (f.state !== 'linger' && now - f.last > IDLE_MS) f.fail('idle', true);
   }
 
+  /* A code of ours (4000 and up) goes as a text message first, "<code> <why>", and the close some seconds later: a host's proxy
+   * (Render's) may end the page's connection without handing on the close, or what came just before it. */
   close(code, reason) {
     if (this.closed) return;
     const r = Buffer.from(reason || '', 'utf8').subarray(0, 120);
     const p = Buffer.allocUnsafe(2 + r.length);
     p.writeUInt16BE(code, 0);
     r.copy(p, 2);
-    this.wsWrite(0x88, p);
+    const end = () => {
+      this.wsWrite(0x88, p);
+      this.sock.end();
+      setTimeout(() => this.sock.destroy(), 2000).unref();
+    };
     this.closed = true;
-    this.sock.end();
-    setTimeout(() => this.sock.destroy(), 2000).unref();
+    if (code >= 4000) { this.wsWrite(0x81, Buffer.from(`${code} ${reason}`)); setTimeout(end, TOLD_MS).unref(); } else end();
     this.teardown(reason || 'closed by the page');
   }
 
@@ -1122,11 +1127,16 @@ function onUpgrade(req, sock, head) {
   if (!originOk(req)) { log(`refused ${ip}: the page's origin ${req.headers.origin || '(none)'} is not allowed (--origin)`); return reject(403, 'Forbidden'); }
   const accept = crypto.createHash('sha1').update(key + WS_GUID).digest('base64');
   const HELLO = `HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: ${accept}\r\n\r\n`;
-  /* A page is not told the status of a WebSocket refused, only that there is none: it is let in, told why, and closed. */
+  /* A page is not told the status of a WebSocket refused, only that there is none: it is let in, told why (as Session.close
+   * does it; not in one go with the greeting, for the same proxies), and closed. */
   const turnAway = (code, why) => {
-    const r = Buffer.from(why, 'utf8'), p = Buffer.from([0x88, 2 + r.length, code >> 8, code & 255]);
-    sock.end(Buffer.concat([Buffer.from(HELLO), p, r]));
-    setTimeout(() => sock.destroy(), 1000).unref();
+    const r = Buffer.from(`${code} ${why}`, 'utf8');
+    sock.write(HELLO);
+    sock.on('data', () => {});
+    sock.on('end', () => sock.destroy());
+    setTimeout(() => { if (!sock.destroyed) sock.write(Buffer.concat([Buffer.from([0x81, r.length]), r])); }, 200).unref();
+    setTimeout(() => { if (!sock.destroyed) sock.end(Buffer.from([0x88, 2, code >> 8, code & 255])); }, TOLD_MS).unref();
+    setTimeout(() => sock.destroy(), TOLD_MS + 2000).unref();
   };
   if (overQuota(ip)) return turnAway(4002, `the daily quota (${o.quotaMb} MB) is used up`);
   if ((PER_IP.get(ip) || 0) >= o.perIp) { log(`refused ${ip}: ${o.perIp} pages open (--per-ip)`); return turnAway(4003, `${o.perIp} pages of this address are open`); }
