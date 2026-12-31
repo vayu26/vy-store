@@ -13,6 +13,7 @@
     <h1>VayuOS <span>simulator</span></h1>
     <div id="view">
     <button id="side" type="button" aria-controls="panel" aria-expanded="true">Hide panel</button>
+    <button id="net" type="button" role="switch" aria-checked="false"><i aria-hidden="true"></i>Internet</button>
     <label class="field"><span>Display</span>
       <select id="display" aria-label="Display">
         <option value="">Handheld, 320 × 480</option>
@@ -40,6 +41,7 @@
         <div id="start" role="status"><b>Starting</b><progress id="bar" max="1" value="0"></progress><p id="why"></p></div>
       </div>
       <p id="sound" hidden>Tap the display to turn the sound on.</p>
+      <p id="link" role="status" hidden></p>
       <div id="tools">
         <button id="open" type="button">Open a file…</button>
         <button id="full" type="button">Full screen</button>
@@ -62,9 +64,9 @@
   </main>
   <footer>
     <p>This is the system the boards run, built for the browser. What it keeps (settings, apps, their files) stays in this browser.
-      Apps here can read only web pages that allow it, and there is no Bluetooth, microphone or memory card.</p>
+      <span id="way">Apps here can read only web pages that allow it</span>, and there is no Bluetooth, microphone or memory card.</p>
     <p><a href="https://github.com/vayu26/vy-sdk">Make an app</a> · <a href="https://github.com/vayu26/vy-apps">The store's apps</a></p>
   </footer>
-  <script src="app.js?c402124f"></script>
+  <script src="app.js?a160f52c"></script>
 </body>
 </html>

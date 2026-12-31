@@ -34,7 +34,15 @@ main.alone { grid-template: "device" auto / minmax(0, 1fr); }
 #start p { margin: 0; color: #b6bdc9; }
 progress { width: 160px; accent-color: #6ea0ff; }
 #tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-#sound { margin: 0; color: var(--soft); }
+#sound, #link { margin: 0; color: var(--soft); text-align: center; }
+/* the switch for the internet: a lamp in it, lit when it is on, blinking while the way is being found */
+#net { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+#net i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--soft); }
+#net[aria-checked=true] { border-color: var(--act); }
+#net[aria-checked=true] i { border-color: #e0a800; background: #e0a800; }
+#net[data-link=open] i { border-color: #2e9e5b; background: #2e9e5b; }
+#net[data-link=spent] i { border-color: #d0392b; background: #d0392b; }
+@media (prefers-reduced-motion: no-preference) { #net:is([data-link=waits], [data-link=full]) i { animation: seek 1s ease-in-out infinite alternate; } @keyframes seek { to { opacity: .25; } } }
 #panel { --tall: clamp(260px, 100vh - 210px, 640px); grid-area: panel; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
 #tab-device { display: none; }
 #tabs { grid-area: tabs; justify-self: start; display: flex; gap: 2px; padding: 3px; align-self: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
@@ -80,4 +88,4 @@ a { color: var(--act); }
   #panel { flex: 1; min-height: 0; } #apps, .text { flex: 1; min-height: 0; height: auto; }
   footer { padding: 0 12px 14px; }
 }
-@media (max-width: 480px) { header { flex-wrap: nowrap; } h1 span, .field span { display: none; } #view, .field select { min-width: 0; } }
+@media (max-width: 480px) { header { flex-wrap: nowrap; } h1 span, .field span { display: none; } #view, .field select { min-width: 0; } #view { flex-wrap: nowrap; gap: 8px; } .field select { width: 100%; } }
