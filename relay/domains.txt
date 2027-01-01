@@ -46,6 +46,12 @@ archive.org
 wikisource.org
 librivox.org
 
+# Maps: directions (OSRM on the FOSSGIS server: by car, by bicycle, on foot)
+routing.openstreetmap.de
+
+# Converter: the European Central Bank's currency rates
+frankfurter.dev
+
 # Maps, Vector Maps: tiles and live layers
 openstreetmap.org
 openstreetmap.fr
