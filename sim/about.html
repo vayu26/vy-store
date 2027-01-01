@@ -20,13 +20,13 @@
     .wide { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; }
     th, td { text-align: left; vertical-align: top; padding: 8px 14px 8px 0; border-bottom: 1px solid var(--line); }
-    thead th { color: var(--soft); font-weight: 400; } tbody th { font-weight: 600; white-space: nowrap; }
+    thead th { color: var(--soft); font-weight: 400; } tbody th { font-weight: 600; white-space: nowrap; position: sticky; left: 0; background: var(--back); }
     td.no { color: var(--soft); }
     .soft { color: var(--soft); }
     ul { margin: 0; padding-left: 1.2em; } li { margin: 6px 0; }
     @media (max-width: 560px) {
       dl { grid-template-columns: minmax(0, 1fr); gap: 2px; } dd { margin-bottom: 12px; }
-      table { font-size: 13px; } th, td { padding-right: 8px; }
+      table { font-size: 12px; } th, td { padding-right: 5px; }
     }
   </style>
 </head>
@@ -64,7 +64,8 @@
       <dd>Battery level, a display that sleeps, and an alarm that still rings. The ESP32-S3 and BK7258 also sleep between the Wi-Fi's signals and
         can switch themselves off.</dd>
       <dt>Your own games</dt>
-      <dd>It plays Game Boy Advance game files on every chip but the BL618, and Genesis files on the ESP32-S3, BK7258 and RP2350. You bring the files; none are included.</dd>
+      <dd>It plays Game Boy Advance and Genesis game files that you bring yourself; none are included.
+        <a href="#games">How well, and on which chip</a></dd>
       <dt>For developers</dt>
       <dd>A text shell over the cable, with pipes and scripts, and the system's log. Both are beside the display in the simulator. The
         <a href="https://github.com/vayu26/vy-sdk">SDK</a> builds an app in C with one command.</dd>
@@ -73,22 +74,67 @@
     <h2>Chips</h2>
     <div class="wide" tabindex="0" role="region" aria-label="What works on which chip">
       <table>
-        <thead><tr><th scope="col">Chip</th><th scope="col">Wi-Fi</th><th scope="col">Bluetooth</th><th scope="col">Sound</th><th scope="col">Memory card</th></tr></thead>
+        <thead><tr><th scope="col">Chip</th><th scope="col">Wi-Fi</th><th scope="col">Bluetooth</th><th scope="col">Sound</th><th scope="col">Memory card</th><th scope="col">GBA</th><th scope="col">Genesis</th></tr></thead>
         <tbody>
-          <tr><th scope="row">ESP32-S3</th><td>Yes</td><td>LE</td><td>Yes</td><td>Yes</td></tr>
-          <tr><th scope="row">ESP32-S31</th><td>Yes</td><td>Classic, LE</td><td>Yes</td><td>Read only</td></tr>
-          <tr><th scope="row">ESP32-P4</th><td class="no">–</td><td class="no">–</td><td>Yes</td><td>Yes</td></tr>
-          <tr><th scope="row">ESP32-C5</th><td class="no">Not yet</td><td class="no">Not yet</td><td>Yes</td><td>Yes</td></tr>
-          <tr><th scope="row">BL618</th><td>Yes</td><td>Classic, LE</td><td>Yes</td><td class="no">Not yet</td></tr>
-          <tr><th scope="row">BK7258</th><td>Yes</td><td>Classic, LE</td><td>Yes</td><td>Yes</td></tr>
-          <tr><th scope="row">RTL8735B</th><td>Yes</td><td>LE</td><td class="no">Not yet</td><td>Yes</td></tr>
-          <tr><th scope="row">RP2350</th><td class="no">–</td><td class="no">–</td><td>Yes</td><td>Yes</td></tr>
-          <tr><th scope="row">K210</th><td class="no">–</td><td class="no">–</td><td class="no">Not yet</td><td>Read only</td></tr>
+          <tr><th scope="row">ESP32-S3</th><td>Yes</td><td>LE</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">ESP32-S31</th><td>Yes</td><td>Classic, LE</td><td>Yes</td><td>Read only</td><td>Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">ESP32-P4</th><td class="no">–</td><td class="no">–</td><td>Yes</td><td>Yes</td><td>Yes</td><td class="no">Not tested</td></tr>
+          <tr><th scope="row">ESP32-C5</th><td class="no">Not yet</td><td class="no">Not yet</td><td>Yes</td><td>Yes</td><td>Small games</td><td>Slow</td></tr>
+          <tr><th scope="row">BL618</th><td>Yes</td><td>Classic, LE</td><td>Yes</td><td class="no">Not yet</td><td class="no">Not tested</td><td class="no">Not tested</td></tr>
+          <tr><th scope="row">BK7258</th><td>Yes</td><td>Classic, LE</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">RTL8735B</th><td>Yes</td><td>LE</td><td class="no">Not yet</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">RP2350</th><td class="no">–</td><td class="no">–</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">K210</th><td class="no">–</td><td class="no">–</td><td class="no">Not yet</td><td>Read only</td><td>Yes</td><td class="no">Not tested</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="soft">“–”: the chip has no radio. “Not yet”: VayuOS has no driver for it so far. The processors are Xtensa (ESP32-S3), RISC-V (the other
+    <p class="soft">“–”: the chip has no radio. “Not yet”: VayuOS cannot do it there so far. “Not tested”: never tried there; the BL618 board has only 4 MB of memory. GBA: Game Boy Advance. The processors are Xtensa (ESP32-S3), RISC-V (the other
       ESP32s, BL618, K210) and Arm (BK7258, RTL8735B, RP2350).</p>
+
+    <h2 id="games">Game Boy Advance and Genesis</h2>
+    <p>Put your files into the folders “gba” and “genesis” on the memory card. No BIOS file is needed.</p>
+    <dl>
+      <dt>Translator (JIT)</dt>
+      <dd>Game Boy Advance code is translated into the chip's own instructions while the game runs, also in games that rewrite their code as they go.
+        There is a translator for Xtensa, for RISC-V in 32 and 64 bits, and for Arm. On the K210 it made a racing game about twice as fast.</dd>
+      <dt>Second core</dt>
+      <dd>One core runs the game and the other draws it: for Game Boy Advance on the ESP32-S3, ESP32-S31 and ESP32-P4, for Genesis on the ESP32-S3, ESP32-S31 and RP2350.</dd>
+      <dt>Repeated pictures</dt>
+      <dd>Many Game Boy Advance games show the same picture two or three times in a row. VayuOS draws it once. You can switch that off.</dd>
+      <dt>Genesis</dt>
+      <dd>Both of its processors, the 68000 and the Z80, are interpreted; there is no translator for them yet.</dd>
+      <dt>Picture and saves</dt>
+      <dd>Original size, whole multiples, fit or fill, with a game pad on the display. Game Boy Advance saves are kept on the memory card, where the chip can write to it.</dd>
+      <dt>Still missing</dt>
+      <dd>Genesis games have no sound and no saves, and their pad has three buttons. Game Boy Advance cartridges with a clock run without it.</dd>
+    </dl>
+    <p>Speed in demanding games, in frames a second. 60 is full speed.</p>
+    <div class="wide" tabindex="0" role="region" aria-label="Speed of the emulators on each chip">
+      <table>
+        <thead><tr><th scope="col">Chip</th><th scope="col">Translates to</th><th scope="col">GBA, one core</th><th scope="col">Genesis</th><th scope="col">Genesis cores</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">ESP32-S3</th><td>Xtensa</td><td>32–52</td><td>52</td><td>2</td></tr>
+          <tr><th scope="row">ESP32-S31</th><td>RISC-V</td><td>42–59</td><td>60</td><td>2</td></tr>
+          <tr><th scope="row">ESP32-P4</th><td>RISC-V</td><td>49–60</td><td class="no">Not tested</td><td class="no">–</td></tr>
+          <tr><th scope="row">ESP32-C5</th><td>RISC-V</td><td>17–37</td><td>29–37*</td><td>1</td></tr>
+          <tr><th scope="row">BK7258</th><td>Arm</td><td>60</td><td>60</td><td>1</td></tr>
+          <tr><th scope="row">RTL8735B</th><td>Arm</td><td>60</td><td>60</td><td>1</td></tr>
+          <tr><th scope="row">RP2350</th><td>Arm</td><td>32–49</td><td>41</td><td>2</td></tr>
+          <tr><th scope="row">K210</th><td>RISC-V</td><td>50–60</td><td class="no">Not tested</td><td class="no">–</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="soft">GBA: the slowest and fastest of the same four scenes from racing games (three on the ESP32-C5), on one core and with every picture drawn, so that the chips can
+      be compared. Genesis: a fighting game, the heaviest one tried; * a lighter game. Measured on boards in December 2026, the RTL8735B's GBA speed without its display,
+      which shows at most 38 pictures a second.</p>
+    <p>In normal use, with the second core drawing:</p>
+    <dl>
+      <dt>Light games</dt>
+      <dd>They run at the full 60 on the ESP32-S3 and the ESP32-S31 alike.</dd>
+      <dt>Heavy games</dt>
+      <dd>The ESP32-S3 gets to full speed by leaving out the repeated pictures: 58 to 60 in 13 scenes from racing and 3D games. The ESP32-S31 drew every picture and still ran
+        three of the four scenes above at 58 to 60. The ESP32-P4 ran all seven it was tried with at 60, every picture drawn.</dd>
+    </dl>
 
     <h2>Boards it has run on</h2>
     <dl>
@@ -107,6 +153,7 @@
     <h2>The simulator</h2>
     <p>It is the system itself built for the browser, less than 1 MB to load. It has no Bluetooth, microphone or memory card, and its sensors are simulated.
       With the internet switched on, apps reach the sites on a list by way of a small server: 50 MB a day for each internet connection, so an office shares them.</p>
+    <p>“Open a file…” also plays your own Game Boy Advance and Genesis files there, without the translator. They stay in your browser.</p>
 
     <h2>On a real board</h2>
     <p>The firmware is not public yet. If you want VayuOS on a board, or have a question, write to <a href="mailto:vayuos26@gmail.com">vayuos26@gmail.com</a>.</p>
